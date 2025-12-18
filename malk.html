@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lenscape 2025 — Photography Contest</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ========== MERGED CSS ========== -->
+  <style>
+    :root{
+      --bg: #0b0f17;
+      --card: #0f1726;
+      --card-2: #121a2d;
+      --text: #e8eefc;
+      --muted: #b9c4dd;
+      --accent: #7aa2ff;
+      --accent-2: #a37bff;
+      --ok: #4ade80;
+      --danger: #ef4444;
+      --ring: rgba(122,162,255,0.35);
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 20% -10%, #1b2550 0%, transparent 60%),
+                  radial-gradient(900px 600px at 120% 10%, #3b1b6b 0%, transparent 60%),
+                  var(--bg);
+      line-height: 1.55;
+    }
+
+    .wrapper{
+      width: min(1100px, 92vw);
+      margin-inline: auto;
+    }
+
+    .hero{
+      position: relative;
+      padding: 64px 0 40px;
+      text-align: center;
+    }
+    .hero .badge{
+      display: inline-block;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #0a0d16;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1{
+      margin: 18px 0 10px;
+      font-size: clamp(28px, 5vw, 48px);
+      line-height: 1.1;
+    }
+    .subtitle{
+      margin: 0 auto 26px;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .prize-grid{
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 14px;
+      margin: 22px auto 10px;
+    }
+    .prize-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid rgba(122,162,255,0.18);
+      padding: 16px 18px;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+      box-shadow: var(--shadow);
+    }
+
+    .prize-title{ color: var(--muted); font-weight: 600; }
+    .prize-amount{ font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .prize-note{ color: var(--muted); font-size: 13px; }
+
+    .meta{
+      list-style: none;
+      padding: 0;
+      margin: 18px auto 0;
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+    }
+    .meta li strong{ color: var(--text); font-weight: 700; }
+
+    .gradient-fade{
+      position: absolute;
+      inset: auto 0 -1px 0;
+      height: 40px;
+      background: linear-gradient(180deg, rgba(11,15,23,0) 0%, var(--bg) 100%);
+    }
+
+    .card{
+      background: linear-gradient(180deg, var(--card), var(--card-2));
+      border: 1px solid rgba(122,162,255,0.18);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin: 22px auto;
+    }
+    .card.light{
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.04));
+    }
+    .card h2, .card h3{
+      margin: 0 0 8px;
+      letter-spacing: 0.2px;
+    }
+    .section-lead{
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .form{
+      display: grid;
+      gap: 18px;
+    }
+    fieldset{
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+    .grid.two{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 16px;
+    }
+    .field{
+      display: grid;
+      gap: 8px;
+    }
+    label{
+      font-weight: 700;
+      font-size: 14px;
+    }
+    input, select, textarea{
+      width: 100%;
+      padding: 12px 12px;
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(122,162,255,0.25);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+
+    textarea{ resize: vertical; }
+
+    input::file-selector-button{
+      margin-right: 10px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #0a0d16;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    input:focus, select:focus, textarea:focus{
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--ring);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .hint{
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .hint-row{
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Preview grid */
+    .preview-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .preview{
+      position: relative;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(122,162,255,0.25);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .preview img{
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+    .preview .name{
+      position: absolute;
+      left: 8px; right: 8px; bottom: 6px;
+      font-size: 11px;
+      color: var(--text);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+
+    #fileFeedback.error{ color: var(--danger); }
+    #fileFeedback.ok{ color: var(--ok); }
+
+    .agreements{
+      display: grid;
+      gap: 10px;
+    }
+    .check{
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .actions{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn{
+      border: 1px solid rgba(122,162,255,0.25);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .06s ease, background .2s, border-color .2s;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+
+    .btn.primary{
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #0a0d16;
+      border-color: transparent;
+    }
+
+    .legal{
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .rules{
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .footnote{
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 800px){
+      .prize-grid{ grid-template-columns: 1fr; }
+      .grid.two{ grid-template-columns: 1fr; }
+      .hero{ padding-top: 48px; }
+    }
+
+    .site-footer{
+      border-top: 1px solid rgba(122,162,255,0.18);
+      margin-top: 28px;
+      padding: 18px 0 48px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================= HEADER ========================= -->
+  <header class="hero">
+    <div class="wrapper">
+      <div class="badge">Lenscape 2025</div>
+      <h1>Global Photography Contest</h1>
+      <p class="subtitle">
+        Showcase your perspective to the world. Submit your best shots across categories and stand a chance to win from our prize pool.
+      </p>
+
+      <div class="prize-grid">
+        <div class="prize-card">
+          <div class="prize-title">Grand Prize</div>
+          <div class="prize-amount">$5,000</div>
+          <div class="prize-note">+ Feature on our homepage</div>
+        </div>
+        <div class="prize-card">
+          <div class="prize-title">Category Winners</div>
+          <div class="prize-amount">$1,000</div>
+          <div class="prize-note">x5 categories</div>
+        </div>
+        <div class="prize-card">
+          <div class="prize-title">People’s Choice</div>
+          <div class="prize-amount">$500</div>
+          <div class="prize-note">Community vote</div>
+        </div>
+      </div>
+
+      <ul class="meta">
+        <li><strong>Deadline:</strong> 31 Dec 2025, 23:59 UTC</li>
+        <li><strong>Categories:</strong> Nature, Portrait, Street, Abstract, Travel</li>
+        <li><strong>Eligibility:</strong> Open worldwide. Ages 16+</li>
+        <li><strong>File rules:</strong> JPG/PNG, up to 25MB each, max 5 uploads</li>
+      </ul>
+    </div>
+    <div class="gradient-fade" aria-hidden="true"></div>
+  </header>
+
+  <!-- ========================= FORM SECTION ========================= -->
+  <main class="wrapper">
+    <section class="card">
+      <h2>Submit Your Entry</h2>
+      <p class="section-lead">Fill in your details and upload your photographs.</p>
+
+      <form id="entryForm" class="form" action="https://YOUR_BACKEND_UPLOAD_URL/submit" method="post" enctype="multipart/form-data" novalidate>
+
+        <fieldset class="grid two">
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" pattern="^[0-9+\-\s()]{6,}$" />
+            <small class="hint">Optional. Include country code.</small>
+          </div>
+
+          <div class="field">
+            <label for="country">Country/Region</label>
+            <input id="country" name="country" type="text" required />
+          </div>
+        </fieldset>
+
+        <fieldset class="grid two">
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="">Select</option>
+              <option>Nature</option>
+              <option>Portrait</option>
+              <option>Street</option>
+              <option>Abstract</option>
+              <option>Travel</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="16" max="120" required />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <div class="field">
+            <label for="title">Photo title</label>
+            <input id="title" name="title" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" required></textarea>
+            <div class="hint-row"><small class="hint">40–500 characters recommended.</small><small id="descCount" class="hint">0/500</small></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <div class="field">
+            <label for="photos">Upload photos</label>
+            <input id="photos" name="photos" type="file" accept="image/jpeg,image/png" multiple required />
+            <small class="hint">JPG/PNG only. Max 5 files. Up to 25MB each.</small>
+            <div id="fileFeedback" class="hint" role="status"></div>
+            <div id="preview" class="preview-grid"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="agreements">
+          <label class="check">
+            <input type="checkbox" name="original" required />
+            <span>I confirm these images are my original work.</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="terms" required />
+            <span>I agree to the contest rules and privacy policy.</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="contact" />
+            <span>Allow organizers to contact me about future events.</span>
+          </label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Submit Entry</button>
+          <button type="reset" class="btn">Clear</button>
+        </div>
+
+        <p class="legal">
+          By submitting, you grant the organizers a non-exclusive right to display your images for judging and promotional purposes with attribution.
+        </p>
+      </form>
+    </section>
+
+    <section class="card light">
+      <h3>Contest Rules (Summary)</h3>
+      <ul class="rules">
+        <li>Entrants must be at least 16 years old.</li>
+        <li>No AI-generated content.</li>
+        <li>No watermarks or signatures.</li>
+        <li>Keep EXIF data where possible.</li>
+        <li>Obtain necessary model/property releases.</li>
+      </ul>
+      <p class="footnote">See full rules on our website.</p>
+    </section>
+  </main>
+
+  <!-- ========================= FOOTER ========================= -->
+  <footer class="site-footer">
+    <div class="wrapper">
+      <p>© 2025 Lenscape. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ========== MERGED JAVASCRIPT ========== -->
+  <script>
+    (function(){
+      const form = document.getElementById('entryForm');
+      const desc = document.getElementById('description');
+      const descCount = document.getElementById('descCount');
+      const photos = document.getElementById('photos');
+      const fileFeedback = document.getElementById('fileFeedback');
+      const preview = document.getElementById('preview');
+
+      const MAX_FILES = 5;
+      const MAX_SIZE = 25 * 1024 * 1024;
+      const ALLOWED_TYPES = ['image/jpeg','image/png'];
+
+      function updateDescCount(){
+        const len = desc.value.length;
+        descCount.textContent = ${len}/500;
+        descCount.style.color = len > 500 ? '#ef4444' : '';
+      }
+
+      function clearPreview(){
+        while(preview.firstChild){
+          const node = preview.firstChild;
+          const img = node.querySelector && node.querySelector('img');
+          if(img && img.dataset.url){
+            URL.revokeObjectURL(img.dataset.url);
+          }
+          preview.removeChild(node);
+        }
+      }
+
+      function setFeedback(msg, ok){
+        fileFeedback.textContent = msg;
+        fileFeedback.classList.remove('ok','error');
+        fileFeedback.classList.add(ok ? 'ok' : 'error');
+      }
+
+      function onFilesChanged(){
+        const files = Array.from(photos.files || []);
+        clearPreview();
+        if(!files.length){
+          fileFeedback.textContent = '';
+          return;
+        }
+
+        if(files.length > MAX_FILES){
+          setFeedback(Too many files: ${files.length}. Max ${MAX_FILES}., false);
+          return;
+        }
+
+        let valid = true;
+        files.forEach(f => {
+          if(!ALLOWED_TYPES.includes(f.type)) valid = false;
+          if(f.size > MAX_SIZE) valid = false;
+        });
+
+        if(!valid){
+          setFeedback("Only JPG/PNG up to 25MB each.", false);
+        } else {
+          setFeedback(${files.length} file(s) ready., true);
+        }
+
+        files.forEach(file => {
+          const url = URL.createObjectURL(file);
+          const el = document.createElement('div');
+          el.className = 'preview';
+          el.innerHTML = <img src="${url}" data-url="${url}"><div class="name">${file.name}</div>;
+          preview.appendChild(el);
+        });
+      }
+
+      photos.addEventListener('change', onFilesChanged);
+      desc.addEventListener('input', updateDescCount);
+      updateDescCount();
+
+      form.addEventListener('reset', () => {
+        setTimeout(() => {
+          fileFeedback.textContent = '';
+          clearPreview();
+          updateDescCount();
+        }, 0);
+      });
+
+      form.addEventListener('submit', (e) => {
+        const files = Array.from(photos.files || []);
+
+        if(files.length === 0){
+          e.preventDefault();
+          setFeedback("Please upload at least one photo.", false);
+          return;
+        }
+        if(files.length > MAX_FILES){
+          e.preventDefault();
+          setFeedback(Too many files. Max ${MAX_FILES}., false);
+          return;
+        }
+        for(const f of files){
+          if(!ALLOWED_TYPES.includes(f.type)){
+            e.preventDefault();
+            setFeedback("Only JPG/PNG allowed.", false);
+            return;
+          }
+          if(f.size > MAX_SIZE){
+            e.preventDefault();
+            setFeedback(File ${f.name} exceeds 25MB., false);
+            return;
+          }
+        }
+        if(desc.value.length > 500){
+          e.preventDefault();
+          alert("Description too long.");
+          return;
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
